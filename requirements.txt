@@ -1,0 +1,30 @@
+# Python 3.12 · CUDA 12.8
+#
+# 1) Install PyTorch FIRST with the CUDA 12.8 build (NVIDIA GPU):
+#      pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+#    Apple Silicon / CPU only:
+#      pip install torch torchvision
+# 2) Then:  pip install -r requirements.txt
+
+torch>=2.7.0
+torchvision>=0.22.0
+
+opencv-python>=4.9,<5      # video I/O + YuNet / Haar face detection
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+matplotlib>=3.8
+pyyaml>=6.0
+tqdm>=4.66
+
+# web backend
+flask>=3.0
+werkzeug>=3.0
+
+# datasets
+kaggle>=1.6
+
+# notebooks & tests
+jupyterlab>=4.0
+ipykernel>=6.29
+pytest>=8.0

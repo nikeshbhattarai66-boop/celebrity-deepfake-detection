@@ -1,0 +1,63 @@
+# =====================================================================
+#  Celebrity Deepfake Video Detection System (ResNeXt50 + LSTM)
+#  Central configuration. Every script reads this file; command-line
+#  flags override individual values.
+# =====================================================================
+
+paths:
+  raw_celebdf: data/raw/celeb-df-v2        # Kaggle: reubensuju/celeb-df-v2
+  raw_celeba: data/raw/celeba              # Kaggle: jessicali9530/celeba-dataset
+  faces_videos: data/processed/face_videos # face-only videos (224x224)
+  celeba_faces: data/processed/celeba_faces
+  global_csv: data/Global.csv              # all videos + labels, shuffled
+  celeba_csv: data/celeba_frames.csv
+  checkpoints: checkpoints
+  results: results
+
+preprocessing:
+  frame_size: 224          # face crop size (poster: 224x224)
+  max_frames: 100          # max face frames kept per video
+  frame_stride: 1          # keep every Nth frame (1 = consecutive, best for LSTM)
+  face_margin: 0.30        # extra border around the detected face box
+  detect_every: 1          # run detector every N frames (bbox reused in-between)
+  min_face_frames: 20      # skip videos with fewer face frames than this
+  detector: auto           # auto | yunet | haar
+  celeba_max_images: 20000 # how many CelebA images to prepare (0 = all)
+
+split:
+  val_ratio: 0.15          # taken from the non-test videos
+  seed: 42
+  use_official_test_list: true   # List_of_testing_videos.txt from Celeb-DF v2
+
+model:
+  backbone: resnext50_32x4d
+  pretrained: true         # ImageNet weights
+  lstm_hidden: 512
+  lstm_layers: 1
+  bidirectional: false
+  dropout: 0.4
+
+training:
+  sequence_length: 20      # frames per sample fed to the LSTM
+  batch_size: 4
+  epochs: 40               # poster: accuracy levels off across 40 epochs
+  lr: 0.0001
+  backbone_lr: 0.00002
+  weight_decay: 0.0001
+  freeze_backbone_epochs: 2
+  early_stopping_patience: 8
+  num_workers: 4
+  amp: true                # mixed precision on CUDA
+  balance_classes: true    # weighted sampler (Celeb-DF has ~6x more fakes)
+
+pretraining:               # optional stage 1: frame-level ResNeXt (uses CelebA)
+  enabled: true
+  epochs: 5
+  batch_size: 32
+  lr: 0.0001
+  frames_per_video: 8
+
+inference:
+  confidence_threshold: 0.70   # below this -> flagged "uncertain, needs human review"
+  num_windows: 3               # sequences sampled across the video and averaged
+  max_upload_mb: 200

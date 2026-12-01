@@ -1,0 +1,26 @@
+{
+  "accuracy": 0.972972972972973,
+  "precision_fake": 0.9683908045977011,
+  "recall_fake": 0.9911764705882353,
+  "f1_fake": 0.9796511627906976,
+  "precision_real": 0.9823529411764705,
+  "recall_real": 0.9382022471910112,
+  "f1_macro": 0.9697106388666132,
+  "confusion_matrix": [
+    [
+      167,
+      11
+    ],
+    [
+      3,
+      337
+    ]
+  ],
+  "num_samples": 518,
+  "auc": 0.9876074025115664,
+  "uncertain_rate": 0.00579150579150578,
+  "accuracy_on_confident": 0.974757281553398,
+  "split": "test",
+  "checkpoint": "/kaggle/working/project/checkpoints/best_model.pt",
+  "checkpoint_epoch": 1
+}
